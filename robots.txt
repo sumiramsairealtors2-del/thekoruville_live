@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Disallow: /cpanel
+Disallow: /wp-admin/
+Disallow: /admin/
+Disallow: /*?*utm_
+Disallow: /*?*ref=
+Disallow: /private.php
+Disallow: /login
+Disallow: /checkout/
+Disallow: /cart/
+
+Sitemap: https://thekoruville.com/sitemap.xml

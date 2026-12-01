@@ -1,0 +1,180 @@
+# <IfModule mod_rewrite.c>
+#     <IfModule mod_negotiation.c>
+#         Options -MultiViews -Indexes
+#     </IfModule>
+
+#     RewriteEngine On
+
+#     # Handle Authorization Header
+#     RewriteCond %{HTTP:Authorization} .
+#     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+#     # Handle X-XSRF-Token Header
+#     RewriteCond %{HTTP:x-xsrf-token} .
+#     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+#     # Redirect Trailing Slashes If Not A Folder...
+#     RewriteCond %{REQUEST_FILENAME} !-d
+#     RewriteCond %{REQUEST_URI} (.+)/$
+#     RewriteRule ^ %1 [L,R=301]
+
+#     # Send Requests To Front Controller...
+#     RewriteCond %{REQUEST_FILENAME} !-d
+#     RewriteCond %{REQUEST_FILENAME} !-f
+#     RewriteRule ^ index.php [L]
+# </IfModule>
+
+# # php -- BEGIN cPanel-generated handler, do not edit
+# # This domain inherits the “PHP” package.
+# # php -- END cPanel-generated handler, do not edit
+# RewriteEngine On
+
+# # ---------------------------------------------------
+# # 1. Force HTTPS + remove www
+# # ---------------------------------------------------
+# RewriteCond %{HTTPS} !=on [OR]
+# RewriteCond %{HTTP_HOST} ^www\.thekoruville\.com$ [NC]
+# RewriteRule ^ https://thekoruville.com%{REQUEST_URI} [R=301,L]
+
+# # ---------------------------------------------------
+# # 2. Redirect index.php to homepage
+# # ---------------------------------------------------
+# RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]|$) [NC]
+# RewriteRule ^index\.php$ https://thekoruville.com/ [R=301,L]
+
+# # ---------------------------------------------------
+# # 3. Redirect index.html to homepage
+# # ---------------------------------------------------
+# RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]|$) [NC]
+# RewriteRule ^index\.html$ https://thekoruville.com/ [R=301,L]
+
+# # ---------------------------------------------------
+# # 4. Redirect /index.php/anything if needed
+# # ---------------------------------------------------
+# RewriteCond %{THE_REQUEST} \s/+index\.php/([^\s?]*) [NC]
+# RewriteRule ^index\.php/(.*)$ https://thekoruville.com/$1 [R=301,L]
+
+# # ---------------------------------------------------
+# # 5. Laravel / PHP Front Controller
+# # ---------------------------------------------------
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteRule ^ index.php [L]\
+
+
+
+
+
+RewriteEngine On
+
+# ---------------------------------------------------
+# cPanel PHP Handler
+# ---------------------------------------------------
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# This domain inherits the “PHP” package.
+# php -- END cPanel-generated handler, do not edit
+
+
+# ---------------------------------------------------
+# 1. Force HTTPS + Remove www
+# ---------------------------------------------------
+
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.thekoruville\.com$ [NC]
+RewriteRule ^ https://thekoruville.com%{REQUEST_URI} [R=301,L]
+
+
+# ---------------------------------------------------
+# 2. Redirect /index.html to Homepage
+# ---------------------------------------------------
+
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]|$) [NC]
+RewriteRule ^index\.html$ https://thekoruville.com/ [R=301,L]
+
+
+# ---------------------------------------------------
+# 3. Redirect /index.php to Homepage
+# ---------------------------------------------------
+
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]|$) [NC]
+RewriteRule ^index\.php$ https://thekoruville.com/ [R=301,L]
+
+
+# ---------------------------------------------------
+# 4. Redirect /index.php/anything to Clean URL
+#
+# Example:
+# /index.php/about
+#        ↓
+# /about
+# ---------------------------------------------------
+
+RewriteCond %{THE_REQUEST} \s/+index\.php/([^\s?]*) [NC]
+RewriteRule ^index\.php/(.*)$ https://thekoruville.com/$1 [R=301,L]
+
+
+# ---------------------------------------------------
+# 5. Handle Authorization Header
+# ---------------------------------------------------
+
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+
+# ---------------------------------------------------
+# 6. Handle X-XSRF-Token Header
+# ---------------------------------------------------
+
+RewriteCond %{HTTP:x-xsrf-token} .
+RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+
+# ---------------------------------------------------
+# 7. Redirect Trailing Slash If Not A Folder
+#
+# Example:
+# /about/
+#   ↓
+# /about
+# ---------------------------------------------------
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [R=301,L]
+
+
+# ---------------------------------------------------
+# 8. Serve Existing Files Directly
+# ---------------------------------------------------
+
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+
+# ---------------------------------------------------
+# 9. Serve Existing Directories Directly
+# ---------------------------------------------------
+
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+
+# ---------------------------------------------------
+# ---------------------------------------------------
+# Staging preview: /v2 is a nested Laravel app
+# Only /v2/public may be served; block the app files.
+# ---------------------------------------------------
+
+RewriteCond %{REQUEST_URI} ^/v2(/|$)
+RewriteCond %{REQUEST_URI} !^/v2/public(/|$)
+RewriteRule ^ - [F,L]
+
+RewriteCond %{REQUEST_URI} ^/v2(/|$)
+RewriteRule ^ - [L]
+
+
+# 10. Laravel Front Controller
+# ---------------------------------------------------
+
+RewriteRule ^ index.php [L]
