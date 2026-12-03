@@ -1,8 +1,0 @@
-[23-Oct-2026 18:30:04 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/koruvilla/public_html/database/migrations/2026_08_03_105247_add_is_admin_to_users_table.php:7
-Stack trace:
-#0 {main}
-  thrown in /home/koruvilla/public_html/database/migrations/2026_08_03_105247_add_is_admin_to_users_table.php on line 7
-[23-Oct-2026 18:30:05 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/koruvilla/public_html/database/migrations/0001_01_01_000000_create_users_table.php:7
-Stack trace:
-#0 {main}
-  thrown in /home/koruvilla/public_html/database/migrations/0001_01_01_000000_create_users_table.php on line 7

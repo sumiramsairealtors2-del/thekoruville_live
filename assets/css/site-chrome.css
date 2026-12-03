@@ -563,7 +563,7 @@ body:has(.kv-drawer[open]) { overflow: hidden; }
 }
 .kv-rail:focus-visible { outline-offset: -4px; }
 
-:is(#about, #amenities, #layout-price, #why-this-location, #map, #faq, #contact, #rera-details) {
+:is(#about, #amenities, #stand-out, #layout-price, #why-this-location, #map, #faq, #contact, #rera-details) {
   scroll-margin-top: 80px;
 }
 

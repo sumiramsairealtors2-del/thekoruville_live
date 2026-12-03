@@ -1,4 +1,0 @@
-[23-Oct-2026 18:03:50 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/koruvilla/public_html/routes/web.php:16
-Stack trace:
-#0 {main}
-  thrown in /home/koruvilla/public_html/routes/web.php on line 16

@@ -9,7 +9,7 @@
     <a class="kv-nav-link" title="Home" href="{{ url('/') }}" @if(request()->is('/')) aria-current="page" @endif>
       <span class="kv-nav-label">Home</span>
     </a>
-    <a class="kv-nav-link" title="Amenities" href="{{ url('/') }}#amenities">
+    <a class="kv-nav-link" title="Amenities" href="{{ url('/') }}#stand-out">
       <span class="kv-nav-label">Amenities</span>
     </a>
     <a class="kv-nav-link" title="Layout &amp; Price" href="{{ url('/') }}#layout-price">
@@ -59,7 +59,7 @@
   <nav aria-label="Mobile">
     <a href="{{ url('/') }}" @if(request()->is('/')) aria-current="page" @endif>Home</a>
     <a href="{{ url('/') }}#about">About</a>
-    <a href="{{ url('/') }}#amenities">Amenities</a>
+    <a href="{{ url('/') }}#stand-out">Amenities</a>
     <a href="{{ url('/') }}#layout-price">Layout &amp; Price</a>
     <a href="{{ url('/') }}#why-this-location">Why This Location</a>
     <a href="{{ url('/') }}#map">Map</a>
