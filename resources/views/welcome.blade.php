@@ -2416,6 +2416,7 @@
 
 <!-- ============ HERO ============ -->
 
+<div class="kv-home-hero-frame">
 <section class="hero" id="home">
 
   <div class="section-vine-clip" aria-hidden="true">
@@ -2461,6 +2462,7 @@
   </div>
 
 </section>
+</div>
 
 
 
@@ -2494,7 +2496,7 @@
 
       <p class="lede">The Koru Ville is a gated, resort-style plotted township in Kilawali, Udham Singh Nagar, on the Kashipur–Ramnagar road. It is about 15 minutes from Phato Gate, one of the Jim Corbett safari gates, and within walking distance of Tumaria Dam.</p>
 
-      <p class="lede">Choose one of three plot categories, 111, 125 or 139 sq. yd, and the Koru Ville team builds a duplex villa to that category’s fixed design within two years of purchase. Every villa design includes a private pool, and residents share a clubhouse and a common pool across the 3.5-acre township. Planned as a second home near Jim Corbett for families in Delhi NCR and other cities, it comes with owner stay days and a managed rental model, while the project team handles upkeep.</p>
+      <p class="lede" id="amenities">Choose one of three plot categories, 111, 125 or 139 sq. yd, and the Koru Ville team builds a duplex villa to that category’s fixed design within two years of purchase. Every villa design includes a private pool, and residents share a clubhouse and a common pool across the 3.5-acre township. Planned as a second home near Jim Corbett for families in Delhi NCR and other cities, it comes with owner stay days and a managed rental model, while the project team handles upkeep.</p>
 
       <p class="lede">Koru is a Māori word for the unfurling fern frond, a symbol of new beginnings.</p>
 
@@ -4048,7 +4050,7 @@
 
       @php
 
-          $latestPosts = \App\Models\Post::latest()->take(3)->get();
+          $latestPosts = \App\Models\WebsitePost::published()->latest()->take(3)->get();
 
       @endphp
 
@@ -4066,9 +4068,9 @@
 
                 <a href="{{ route('posts.show', $post->slug ?? $post->id) }}" class="blog-card-media" style="display: block; height: 220px; overflow: hidden; position: relative;">
 
-                  @if($post->image)
+                  @if($image = $post->homepageImageUrl())
 
-                      <img src="{{ asset('storage/app/public/' . $post->image) }}" alt="{{ $post->title }}" class="recent-post-img">
+                      <img src="{{ $image }}" alt="{{ $post->title }}" class="recent-post-img">
 
                   @else
 
@@ -4634,7 +4636,6 @@ function closeFloatingVideo(event) {
 
 <!-- ============ STICKY SIDEBAR CTA ============ -->
 
-<button class="sidebar-cta" onclick="openModal('offer')">Enquiry Now</button>
 
 
 
@@ -4904,17 +4905,6 @@ function setError(input, errEl, hasError){
 
 
 
-const header = document.getElementById('siteHeader');
-
-window.addEventListener('scroll', () => {
-
-  header.classList.toggle('scrolled', window.scrollY > 40);
-
-});
-
-function toggleNav(){ document.getElementById('mainNav').classList.toggle('open'); }
-
-function closeNav(){ document.getElementById('mainNav').classList.remove('open'); }
 
 
 
@@ -5330,7 +5320,7 @@ document.querySelectorAll('.modal-overlay').forEach(ov => {
 
   ov.addEventListener('click', (e) => {
 
-    if(e.target === ov) ov.classList.remove('show');
+    if(e.target === ov) closeModal(ov.id.slice('modal-'.length));
 
   });
 
@@ -5350,7 +5340,7 @@ window.addEventListener('load', () => {
 
   setTimeout(() => {
 
-    if(!_autoPopupShown && !document.querySelector('.modal-overlay.show')){
+    if(!_autoPopupShown && !document.querySelector('.modal-overlay.show, #kvDrawer[open]')){
 
       _autoPopupShown = true;
 
@@ -5364,51 +5354,6 @@ window.addEventListener('load', () => {
 
 
 
-(function(){
-
-  const marquee = document.getElementById('topMarquee');
-
-  if(!marquee) return;
-
-
-
-  function syncMarqueeHeight(){
-
-    const h = marquee.classList.contains('hide') ? 0 : marquee.offsetHeight;
-
-    document.documentElement.style.setProperty('--marquee-h', h + 'px');
-
-  }
-
-
-
-  let ticking = false;
-
-  function onScroll(){
-
-    marquee.classList.toggle('hide', window.scrollY > 20);
-
-    syncMarqueeHeight();
-
-    ticking = false;
-
-  }
-
-  window.addEventListener('scroll', () => {
-
-    if(!ticking){ requestAnimationFrame(onScroll); ticking = true; }
-
-  }, { passive: true });
-
-
-
-  window.addEventListener('load', syncMarqueeHeight);
-
-  window.addEventListener('resize', syncMarqueeHeight);
-
-  syncMarqueeHeight();
-
-})();
 
 
 

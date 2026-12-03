@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\Admin\AdminPostController;
-use App\Models\Post;
+use App\Models\WebsitePost;
 
 
 /*
@@ -56,7 +56,7 @@ Route::get('/sitemap.xml', function () {
     |--------------------------------------------------------------------------
     */
 
-    $posts = Post::query()
+    $posts = WebsitePost::published()
         ->orderByDesc('updated_at')
         ->get();
 
@@ -281,7 +281,7 @@ Route::get('/sitemap.xml', function () {
 |--------------------------------------------------------------------------
 */
 
-Route::get('/blog', [PostController::class, 'index'])
+Route::match(['get', 'post'], '/blog', [PostController::class, 'index'])
     ->name('posts.index');
 
 Route::get('/blog/{post}', [PostController::class, 'show'])

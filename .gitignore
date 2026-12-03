@@ -22,4 +22,10 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
-.ftpquota
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Server-generated files
+/.ftpquota

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>@yield('title')</title>
 <meta name="description" content="@yield('description')">
-<link rel="canonical" href="{{ url()->current() }}" />
+<link rel="canonical" href="@yield('canonical', url()->current())" />
 
 <meta name="robots" content="index, follow">
 <meta name="msvalidate.01" content="629DA6236EFBD3CFE9B3F874F77B5D4B" />
@@ -1659,6 +1659,7 @@ footer ul li a:hover{color:var(--gold);}
 </style>
 
 
+@unless(request()->routeIs('posts.show') || request()->is('privacy-policy', 'terms-and-conditions'))
 <!-- Open Graph -->
 <meta property="og:title" content="The Koru Ville Kilawali | Resort-Themed Plots Near Jim Corbett" />
 <meta property="og:description" content="The Koru Ville brings resort-themed residential plots to Kilawali, Uttarakhand — just 15 min from Phato Gate, Jim Corbett. Explore The Koru Ville plots today." />
@@ -1675,8 +1676,13 @@ footer ul li a:hover{color:var(--gold);}
 <meta name="twitter:description" content="Resort-themed residential plots in Kilawali, Uttarakhand, just 15 minutes from Phato Gate, Jim Corbett. Plots from 111 sq. yd. Enquire today." />
 <meta name="twitter:image" content="https://thekoruville.com/assets/img/thekoruville.jpg" />
 <meta name="twitter:site" content="@thekoruville" />
+@endunless
 
 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('assets/css/site-chrome.css') }}">
+<script src="{{ asset('assets/js/site-chrome.js') }}" defer></script>
+@stack('page-styles')
 </head>
 <body>
 
@@ -1685,263 +1691,29 @@ footer ul li a:hover{color:var(--gold);}
 <!-- ============ SIDE VINE DECOR SOURCE (hidden defs, reused per-section via <use>) ============ -->
 
 <!-- ============ TOP RERA MARQUEE ============ -->
-<div class="top-marquee" id="topMarquee">
-  <div class="top-marquee-track">
-    <span>&#127807; BOOKINGS OPEN</span><span>&#9670;</span>
-    <span>&#127968; The Koru Ville &ndash; Resort-Themed Residential Township</span><span>&#9670;</span>
-    <span>&#128205; Kilawali, Uttarakhand</span><span>&#9670;</span>
-    <span>&#128005; Just 15 Minutes from Phato Gate, Jim Corbett</span><span>&#9670;</span>
-    <span>&#128167; Near Tumaria Dam</span><span>&#9670;</span>
-    <span>&#128226; RERA Registration: UKREP10260000768</span><span>&#9670;</span>
-    <span>&#128640; Enquire Now for Pricing & Layout</span><span>&#9670;</span>
-
-    <!-- Duplicate for seamless infinite scrolling -->
-    <span>&#127807; BOOKINGS OPEN</span><span>&#9670;</span>
-    <span>&#127968; The Koru Ville &ndash; Resort-Themed Residential Township</span><span>&#9670;</span>
-    <span>&#128205; Kilawali, Uttarakhand</span><span>&#9670;</span>
-    <span>&#128005; Just 15 Minutes from Phato Gate, Jim Corbett</span><span>&#9670;</span>
-    <span>&#128167; Near Tumaria Dam</span><span>&#9670;</span>
-    <span>&#128226; RERA Registration: UKREP10260000768</span><span>&#9670;</span>
-    <span>&#128640; Enquire Now for Pricing & Layout</span><span>&#9670;</span>
-  </div>
-</div>
+@include('partials.chrome.marquee')
 
 <!-- ============ HEADER ============ -->
-<header id="siteHeader">
-  <a href="https://thekoruville.com/" class="logo">
-  <img src="{{ asset('../assets/img/Logo.webp') }}" alt="The Koru Ville Logo" width="85">
-  </a>
-  <nav class="main-nav" id="mainNav">
-    <a href="https://thekoruville.com/" onclick="closeNav()">Home</a>
-    <a href="https://thekoruville.com/#about" onclick="closeNav()">About</a>
-    <a href="https://thekoruville.com/blog" onclick="closeNav()">Blog</a>
-    <a href="https://thekoruville.com/#amenities" onclick="closeNav()">Amenities</a>
-    <!-- <a href="#why-this-location" onclick="closeNav()">why-this-location</a> -->
-    <a href="https://thekoruville.com/#layout-price" onclick="closeNav()">Layout &amp; Price</a>
-    <a href="https://thekoruville.com/#faq" onclick="closeNav()">FAQ</a>
-    <a href="https://thekoruville.com/#contact" onclick="closeNav()">Contact</a>
-  </nav>
-  <div class="header-cta">
-    <a href="tel:+918377000300" class="gold-btn">
-  <i class="fas fa-phone"></i>
-  <span>+91 8377 000300</span>
-</a>
-    <button class="hamburger" id="hamburgerBtn" onclick="toggleNav()"><span></span><span></span><span></span></button>
-  </div>
-</header>
+@include('partials.chrome.header')
 
     <!-- MAIN CONTENT AREA -->
-    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+    <main id="main" tabindex="-1" class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
         @yield('content')
     </main>
 
-<!-- ============ FOOTER ============ -->
-<!--<footer>-->
-<!--  <div class="container footer-grid">-->
-<!--    <div>-->
-<!--      <div class="footer-logo">-->
-<!--         <img src="{{ asset('../assets/img/Logo.webp') }}" alt="The Koru Ville Logo" width="100">-->
-<!--      </div>-->
-<!--      <p>An upcoming resort-themed residential plotted township in Kilawali, Uttarakhand &mdash; built at the gateway to Jim Corbett National Park.</p>-->
-<!--    </div>-->
-<!--    <div>-->
-<!--      <h5>Explore</h5>-->
-<!--      <ul>-->
-<!--        <li><a href="https://thekoruville.com/#about">About</a></li>-->
-<!--        <li><a href="https://thekoruville.com/blog">Blogs</a></li>-->
-<!--        <li><a href="https://thekoruville.com/#amenities">Amenities</a></li>-->
-<!--        <li><a href="https://thekoruville.com/#why-this-location">Why This Location</a></li>-->
-<!--        <li><a href="https://thekoruville.com/#layout-price">Layout &amp; Price</a></li>-->
-<!--      </ul>-->
-<!--    </div>-->
-<!--    <div>-->
-<!--      <h5>Connect</h5>-->
-<!--      <ul>-->
-<!--        <li><a href="https://thekoruville.com/#map">Map</a></li>-->
-<!--        <li><a href="https://thekoruville.com/#faq">FAQ</a></li>-->
-<!--        <li><a href="https://thekoruville.com/#contact">Contact Us</a></li>-->
-<!--        <li><a href="#" onclick="openModal('brochure');return false;">Download Brochure</a></li>-->
-<!--      </ul>-->
-<!--    </div>-->
-<!--    <div>-->
-<!--      <h5>Legal</h5>-->
-<!--      <ul>-->
-        <!--<li><a href="#">RERA Details</a></li>-->
-<!--        <li><a href="https://thekoruville.com/privacy-policy">Privacy Policy</a></li>-->
-<!--        <li><a href="https://thekoruville.com/terms-and-conditions">Terms & Conditions</a></li>-->
-<!--      </ul>-->
-<!--    </div>-->
-<!--  </div>-->
-<!--  <div class="container footer-bottom">-->
-<!--    <span>&copy; 2026 The Koru Ville. All rights reserved. &mdash; Land of New Beginnings.</span>-->
-<!--    <span>RERA Reg. No. &mdash; Upcoming</span>-->
-<!--  </div>-->
-<!--</footer>-->
-
-<footer>
-    <div class="container footer-grid">
-
-        <div>
-            <div class="footer-logo">
-                <img src="{{ asset('../assets/img/Logo.webp') }}"
-                     alt="The Koru Ville Logo"
-                     width="100">
-            </div>
-
-            <p>
-             <a href="/">  The Koru Ville </a> is the sole official website for The Koru Ville, developed by Sumiram Sai Realtors Group. Any third-party website, landing page, or listing is not authorized and does not represent The Koru Ville.
-
-
-            </p>
-            <div class="footer-social">
-                <a href="https://www.youtube.com/@TheKoruVilleOfficial"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="The Koru Ville on YouTube"
-                   title="YouTube">
-                    <i class="fab fa-youtube"></i>
-                </a>
-
-                <a href="https://www.linkedin.com/company/the-koru-ville"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="The Koru Ville on LinkedIn"
-                   title="LinkedIn">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-
-                <a href="https://www.facebook.com/TheKoruVille"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="The Koru Ville on Facebook"
-                   title="Facebook">
-                    <i class="fab fa-facebook-f"></i>
-                </a>
-
-                <a href="https://www.instagram.com/thekoruville/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="The Koru Ville on Instagram"
-                   title="Instagram">
-                    <i class="fab fa-instagram"></i>
-                </a>
-
-                <a href="https://in.pinterest.com/thekoruville/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="The Koru Ville on Pinterest"
-                   title="Pinterest">
-                    <i class="fab fa-pinterest-p"></i>
-                </a>
-            </div>
-        </div>
-
-
-        <div>
-            <h5>Explore</h5>
-            <ul>
-                <li>
-                    <a href="https://thekoruville.com/#about">About</a>
-                </li>
-
-                <li>
-                    <a href="https://thekoruville.com/blog">Blogs</a>
-                </li>
-
-                <li>
-                    <a href="https://thekoruville.com/#amenities">Amenities</a>
-                </li>
-
-                <li>
-                    <a href="https://thekoruville.com/#why-this-location">
-                        Why This Location
-                    </a>
-                </li>
-
-                <li>
-                    <a href="https://thekoruville.com/#layout-price">
-                        Layout & Price
-                    </a>
-                </li>
-            </ul>
-        </div>
-
-
-        <div>
-            <h5>Connect</h5>
-
-            <ul>
-                <li>
-                    <a href="https://thekoruville.com/#map">Map</a>
-                </li>
-
-                <li>
-                    <a href="https://thekoruville.com/#faq">FAQ</a>
-                </li>
-
-                <li>
-                    <a href="https://thekoruville.com/#contact">
-                        Contact Us
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#"
-                       onclick="openModal('brochure');return false;">
-                        Download Brochure
-                    </a>
-                </li>
-            </ul>
-
-
-            <!-- Social Media -->
-            
-        </div>
-
-
-        <div>
-            <h5>Legal</h5>
-
-            <ul>
-                <!--
-                <li>
-                    <a href="#">RERA Details</a>
-                </li>
-                -->
-
-                <li>
-                    <a href="https://thekoruville.com/privacy-policy">
-                        Privacy Policy
-                    </a>
-                </li>
-
-                <li>
-                    <a href="https://thekoruville.com/terms-and-conditions">
-                        Terms & Conditions
-                    </a>
-                </li>
-            </ul>
-        </div>
-
-    </div>
-
-
-    <div class="container footer-bottom">
-        <span>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="10" height="10">
-  <circle cx="100" cy="100" r="90" fill="none" stroke="#c6c2a3" stroke-width="16"/>
-  <path d="M 130 75 A 35 35 0 1 0 130 125" fill="none" stroke="#c6c2a3" stroke-width="16" stroke-linecap="round"/>
-</svg>️ 2026 The Koru Ville. All rights reserved. — Land of New Beginnings.     
-        </span>
-
-        <span>
-            This project is Registered As The Koru Ville Under UKRERA NO. UKREP10260000768
-        </span>
-    </div>
-</footer>
+@include('partials.chrome.footer')
 
 <!-- ============ STICKY SIDEBAR CTA ============ -->
-<button class="sidebar-cta" onclick="openModal('offer')">Enquiry Now</button>
+@include('partials.chrome.enquiry')
+<button class="kv-back-to-top" type="button" data-kv-back-to-top aria-label="Back to top" inert>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5m-6 6 6-6 6 6"/>
+  </svg>
+</button>
+
+@if(request()->is('privacy-policy', 'terms-and-conditions'))
+@include('partials.chrome.legal-dialogs', ['autoPopup' => request()->is('privacy-policy')])
+@elseif(!request()->is('/'))
 
 <!-- ============ MODAL: OFFER / UNLOCK / BROCHURE (shared markup, reused per target) ============ -->
 <div class="modal-overlay" id="modal-offer">
@@ -2080,13 +1852,6 @@ function setError(input, errEl, hasError){
   if(errEl) errEl.classList.toggle('show', !!hasError);
 }
 
-/* ---------- header scroll state + mobile nav ---------- */
-const header = document.getElementById('siteHeader');
-window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 40);
-});
-function toggleNav(){ document.getElementById('mainNav').classList.toggle('open'); }
-function closeNav(){ document.getElementById('mainNav').classList.remove('open'); }
 
 /* ---------- scroll reveal ---------- */
 // const revealEls = document.querySelectorAll('.reveal');
@@ -2287,7 +2052,7 @@ function closePdfViewer(){ document.getElementById('pdfViewer').classList.remove
 /* close any modal when clicking outside its box */
 document.querySelectorAll('.modal-overlay').forEach(ov => {
   ov.addEventListener('click', (e) => {
-    if(e.target === ov) ov.classList.remove('show');
+    if(e.target === ov) closeModal(ov.id.slice('modal-'.length));
   });
 });
 document.getElementById('pdfViewer').addEventListener('click', (e) => {
@@ -2298,7 +2063,7 @@ document.getElementById('pdfViewer').addEventListener('click', (e) => {
 let _autoPopupShown = false;
 window.addEventListener('load', () => {
   setTimeout(() => {
-    if(!_autoPopupShown && !document.querySelector('.modal-overlay.show')){
+    if(!_autoPopupShown && !document.querySelector('.modal-overlay.show, #kvDrawer[open]')){
       _autoPopupShown = true;
       openModal('offer');
     }
@@ -2307,29 +2072,6 @@ window.addEventListener('load', () => {
 
 
 /* ---------- top RERA marquee: hides once you scroll, shows near the top ---------- */
-(function(){
-  const marquee = document.getElementById('topMarquee');
-  if(!marquee) return;
-
-  function syncMarqueeHeight(){
-    const h = marquee.classList.contains('hide') ? 0 : marquee.offsetHeight;
-    document.documentElement.style.setProperty('--marquee-h', h + 'px');
-  }
-
-  let ticking = false;
-  function onScroll(){
-    marquee.classList.toggle('hide', window.scrollY > 20);
-    syncMarqueeHeight();
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if(!ticking){ requestAnimationFrame(onScroll); ticking = true; }
-  }, { passive: true });
-
-  window.addEventListener('load', syncMarqueeHeight);
-  window.addEventListener('resize', syncMarqueeHeight);
-  syncMarqueeHeight();
-})();
 
 /* ---------- section vine SVGs: draw in + fill fade as each section scrolls through view ---------- */
 (function(){
@@ -2697,5 +2439,6 @@ document.addEventListener('DOMContentLoaded', function () {
     revealEls.forEach((el) => observer.observe(el));
 });
 </script>
+@endif
 </body>
 </html>
