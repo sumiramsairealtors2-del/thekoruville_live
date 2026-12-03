@@ -119,18 +119,11 @@
         @endif
       </div>
 
-      <aside class="kv-journal-aside" aria-label="Article contents and site visits">
+      <aside class="kv-journal-aside" aria-label="Article contents">
         <details class="kv-journal-panel kv-journal-toc kv-journal-toc--sidebar" data-journal-toc open hidden>
           <summary>In this article</summary>
           <ol></ol>
         </details>
-        <section class="kv-journal-visit-sidebar" aria-labelledby="article-sidebar-title">
-          <span class="eyebrow">The Koru Ville</span>
-          <h2 id="article-sidebar-title">Walk the land before you decide</h2>
-          <p>RERA-registered residential plots in Kilawali, fifteen minutes from the Phato Gate of Jim Corbett.</p>
-          <button type="button" class="gold-btn" data-kv-open="offer">Book a site visit</button>
-          <a href="tel:+918377000300">+91 8377 000300</a>
-        </section>
       </aside>
     </div>
   </div>

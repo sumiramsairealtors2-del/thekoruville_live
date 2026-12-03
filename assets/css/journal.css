@@ -395,17 +395,6 @@
 .kv-journal-faq details[open] summary::after { content: '−'; }
 .kv-journal-faq details > div { padding: 0 16px 14px; }
 .kv-journal-faq details > div > :last-child { margin-bottom: 0; }
-.kv-journal-visit-sidebar {
-  padding: 20px;
-  border-radius: 18px;
-  background: var(--kv-olive);
-  color: var(--kv-cream);
-}
-.kv-journal-visit-sidebar .eyebrow { color: var(--kv-gold-soft); }
-.kv-journal-visit-sidebar h2 { margin: 8px 0; font-size: 1.25rem; font-weight: 500; line-height: 1.25; }
-.kv-journal-visit-sidebar p { font-size: .875rem; }
-.kv-journal-visit-sidebar button { width: 100%; margin-top: 14px; padding: 10px 12px; border-radius: 999px; background: var(--kv-gold-soft); color: var(--kv-olive); }
-.kv-journal-visit-sidebar a { display: block; margin-top: 12px; text-align: center; font-size: .875rem; }
 .kv-journal-share { margin-top: 24px; padding-block: 18px; border-block: 1px solid var(--journal-rule); }
 .kv-journal-share p { margin-bottom: 10px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
 .kv-journal-share__links { display: flex; flex-wrap: wrap; gap: 8px; }
