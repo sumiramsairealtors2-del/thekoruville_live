@@ -22,7 +22,9 @@
 
   <div class="kv-header__logo">
     <a href="{{ url('/') }}">
-      <img src="{{ asset('assets/img/website_new.webp') }}" alt="The Koru Ville">
+      <img src="{{ asset('assets/img/website_new.webp') }}"
+           srcset="{{ asset('assets/img/website-logo-240.webp') }} 240w, {{ asset('assets/img/website_new.webp') }} 394w"
+           sizes="160px" width="394" height="201" alt="The Koru Ville">
     </a>
   </div>
 
@@ -52,7 +54,7 @@
 {{-- Mobile drawer --}}
 <dialog class="kv-drawer" id="kvDrawer" aria-label="Site menu">
   <div class="kv-drawer__top">
-    <img src="{{ asset('assets/img/Logo.webp') }}" alt="The Koru Ville" width="1093" height="589">
+    <img src="{{ asset('assets/img/koru-logo-300.webp') }}" alt="The Koru Ville" width="300" height="162" loading="lazy" decoding="async">
     <button type="button" class="kv-drawer__close" data-kv-close aria-label="Close menu"></button>
   </div>
 

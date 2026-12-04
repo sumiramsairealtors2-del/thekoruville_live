@@ -20,6 +20,11 @@ class WebsitePost extends Post
 
     public function homepageImageUrl(): ?string
     {
-        return $this->coverImageUrl();
+        return $this->image ? route('posts.thumbnail', [$this->id, $this->thumbnailVersion()]) : null;
+    }
+
+    public function thumbnailVersion(): string
+    {
+        return substr(hash('sha256', 'card-webp-768-v1:'.$this->image), 0, 16);
     }
 }

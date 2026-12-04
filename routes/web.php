@@ -15,7 +15,7 @@ use App\Models\WebsitePost;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('home');
 
 
 /*
@@ -286,6 +286,16 @@ Route::match(['get', 'post'], '/blog', [PostController::class, 'index'])
 
 Route::get('/blog/{post}', [PostController::class, 'show'])
     ->name('posts.show');
+
+Route::get('/blog/{post}/thumbnail/{version}.webp', [PostController::class, 'thumbnail'])
+    ->whereNumber('post')
+    ->where('version', '[a-f0-9]{16}')
+    ->withoutMiddleware([
+        \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    ])
+    ->name('posts.thumbnail');
 
 
 /*

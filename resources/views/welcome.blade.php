@@ -2000,8 +2000,6 @@
 
    ========================================================= */
 
-
-
 @keyframes heroFadeUp {
 
     from { opacity: 0; transform: translateY(30px); }
@@ -2377,33 +2375,6 @@
 
 
 
-<!-- Google tag (gtag.js) -->
-
-<!--<script async src="https://www.googletagmanager.com/gtag/js?id=G-MSV6W3KVFF"></script>-->
-
-<!--<script>-->
-
-<!--  window.dataLayer = window.dataLayer || [];-->
-
-<!--  function gtag(){dataLayer.push(arguments);}-->
-
-<!--  gtag('js', new Date());-->
-
-<!--  gtag('config', 'G-MSV6W3KVFF');-->
-
-<!--</script>-->
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18108291916">
-</script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-18108291916');
-</script>
-
 @endverbatim
 
 @endsection
@@ -2418,6 +2389,11 @@
 
 <div class="kv-home-hero-frame">
 <section class="hero" id="home">
+
+  <picture class="hero-image" aria-hidden="true">
+    <source media="(max-width: 720px)" srcset="{{ asset('assets/img/hero-mobile.webp') }}">
+    <img src="{{ asset('assets/img/hero-desktop.webp') }}" alt="" fetchpriority="high">
+  </picture>
 
   <div class="section-vine-clip" aria-hidden="true">
 
@@ -2482,9 +2458,13 @@
 
     <div class="about-media reveal">
 
-      <img class="img-main" src="assets/img/tigerzindahai.webp" alt="Forest landscape near Jim Corbett National Park">
+      <img class="img-main" src="{{ asset('assets/img/tigerzindahai.webp') }}"
+           srcset="{{ asset('assets/img/tigerzindahai-640.webp') }} 640w, {{ asset('assets/img/tigerzindahai.webp') }} 941w"
+           sizes="(max-width: 980px) 90vw, 42vw" loading="lazy" decoding="async" alt="Forest landscape near Jim Corbett National Park">
 
-      <div class="img-float"><img src="/assets/img/thekoruville.webp" alt="The Koru Ville site in Kilawali, Uttarakhand"></div>
+      <div class="img-float"><img src="{{ asset('assets/img/thekoruville.webp') }}"
+           srcset="{{ asset('assets/img/thekoruville-640.webp') }} 640w, {{ asset('assets/img/thekoruville.webp') }} 1282w"
+           sizes="(max-width: 720px) 90vw, (max-width: 980px) 50vw, 24vw" loading="lazy" decoding="async" alt="The Koru Ville site in Kilawali, Uttarakhand"></div>
 
     </div>
 
@@ -2622,11 +2602,13 @@
 
                 <img
 
-                    src="https://thekoruville.com/assets/img/villaview.webp"
+                    src="{{ asset('assets/img/villaview.webp') }}"
+                    srcset="{{ asset('assets/img/villaview-640.webp') }} 640w, {{ asset('assets/img/villaview.webp') }} 1222w"
+                    sizes="(max-width: 768px) 90vw, 45vw"
 
                     alt="Why Invest in The Koru Ville"
 
-                    loading="lazy"
+                    loading="lazy" decoding="async"
 
                 >
 
@@ -2730,7 +2712,9 @@
 
         <div class="koru-card-image-wrap">
 
-          <img src="assets/img/mayura.webp" alt="Mayoora 2BHK villa design with plunge pool at The Koru Ville">
+          <img loading="lazy" decoding="async" src="{{ asset('assets/img/mayura.webp') }}"
+               srcset="{{ asset('assets/img/mayura-640.webp') }} 640w, {{ asset('assets/img/mayura.webp') }} 1083w"
+               sizes="(max-width: 768px) 90vw, 36vw" alt="Mayoora 2BHK villa design with plunge pool at The Koru Ville">
 
         </div>
 
@@ -2852,7 +2836,9 @@
 
         <div class="koru-card-image-wrap">
 
-          <img src="assets/img/mriga.webp" alt="Mriga 2BHK villa design with balcony and hill views">
+          <img loading="lazy" decoding="async" src="{{ asset('assets/img/mriga.webp') }}"
+               srcset="{{ asset('assets/img/mriga-640.webp') }} 640w, {{ asset('assets/img/mriga.webp') }} 1083w"
+               sizes="(max-width: 768px) 90vw, 36vw" alt="Mriga 2BHK villa design with balcony and hill views">
 
         </div>
 
@@ -2936,7 +2922,9 @@
 
         <div class="koru-card-image-wrap">
 
-          <img src="assets/img/simha.webp" alt="Simha 3BHK villa design with private swimming pool">
+          <img loading="lazy" decoding="async" src="{{ asset('assets/img/simha.webp') }}"
+               srcset="{{ asset('assets/img/simha-640.webp') }} 640w, {{ asset('assets/img/simha.webp') }} 1083w"
+               sizes="(max-width: 768px) 90vw, 36vw" alt="Simha 3BHK villa design with private swimming pool">
 
         </div>
 
@@ -3404,7 +3392,7 @@
 
       <div style="flex:1 1 50%; width:50%; display:block;">
 
-        <img src="assets/img/FutureInfrastructureAroundRamnagar.webp" alt="Connectivity around Ramnagar near The Koru Ville" style="width:100%; height:auto; display:block; object-fit:cover; box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+        <img loading="lazy" decoding="async" src="assets/img/FutureInfrastructureAroundRamnagar.webp" alt="Connectivity around Ramnagar near The Koru Ville" width="687" height="809" style="width:100%; height:auto; display:block; object-fit:cover; box-shadow:0 10px 30px rgba(0,0,0,0.1);">
 
       </div>
 
@@ -3662,15 +3650,15 @@
 
   <div class="gallery-strip">
 
-    <a href="#" onclick="return false;"><img src="assets/img/villa_koruvilla.webp" alt="Wildlife in Jim Corbett National Park"></a>
+    <a href="#" onclick="return false;"><img loading="lazy" decoding="async" src="assets/img/villa_koruvilla.webp" alt="Wildlife in Jim Corbett National Park"></a>
 
-    <a href="#" onclick="return false;"><img src="assets/img/tigerzindahai.webp" alt="Sal forest landscape near Kilawali"></a>
+    <a href="#" onclick="return false;"><img loading="lazy" decoding="async" src="assets/img/tigerzindahai.webp" alt="Sal forest landscape near Kilawali"></a>
 
-    <a href="#" onclick="return false;"><img src="assets/img/koru_villa_1.webp" alt="River near Jim Corbett"></a>
+    <a href="#" onclick="return false;"><img loading="lazy" decoding="async" src="assets/img/koru_villa_1.webp" alt="River near Jim Corbett"></a>
 
-    <a href="#" onclick="return false;"><img src="assets/img/thekoruville.webp" alt="The Koru Ville site, Kilawali"></a>
+    <a href="#" onclick="return false;"><img loading="lazy" decoding="async" src="assets/img/thekoruville.webp" alt="The Koru Ville site, Kilawali"></a>
 
-    <a href="#" onclick="return false;"><img src="assets/img/karu_v_i_l_l_A.webp" alt="Elephant in the wild near Corbett"></a>
+    <a href="#" onclick="return false;"><img loading="lazy" decoding="async" src="assets/img/karu_v_i_l_l_A.webp" alt="Elephant in the wild near Corbett"></a>
 
   </div>
 
@@ -4070,7 +4058,7 @@
 
                   @if($image = $post->homepageImageUrl())
 
-                      <img src="{{ $image }}" alt="{{ $post->title }}" class="recent-post-img">
+                      <img loading="lazy" decoding="async" src="{{ $image }}" alt="{{ $post->title }}" class="recent-post-img">
 
                   @else
 
@@ -4647,7 +4635,7 @@ function closeFloatingVideo(event) {
 
     <div class="modal-split-media">
 
-      <img src="https://thekoruville.com/assets/img/popup.webp" alt="The Koru Ville — resort-themed residence at Kilawali">
+      <img loading="lazy" decoding="async" src="{{ asset('assets/img/popup.webp') }}" alt="The Koru Ville — resort-themed residence at Kilawali">
 
       <span class="modal-split-tag">The Koru Ville &middot; Kilawali</span>
 

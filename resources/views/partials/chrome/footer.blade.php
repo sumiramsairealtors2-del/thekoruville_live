@@ -4,7 +4,7 @@
     <div class="kv-footer__grid">
 
       <div class="kv-footer__brand">
-        <img src="{{ asset('assets/img/Logo.webp') }}" alt="The Koru Ville" width="1093" height="589" loading="lazy">
+        <img src="{{ asset('assets/img/koru-logo-300.webp') }}" alt="The Koru Ville" width="300" height="162" loading="lazy" decoding="async">
         <p><a href="{{ url('/') }}">The Koru Ville</a> is the sole official website for The Koru Ville, developed by Sumiram Sai Realtors Group. Any third-party website, landing page, or listing is not authorized and does not represent The Koru Ville.</p>
 
         <div class="kv-social">

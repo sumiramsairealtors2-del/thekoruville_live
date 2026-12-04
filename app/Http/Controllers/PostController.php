@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\WebsitePost;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -48,6 +50,68 @@ class PostController extends Controller
         $readMinutes = max(1, (int) ceil(str_word_count(html_entity_decode(strip_tags($post->content))) / 200));
 
         return view('posts.show', compact('post', 'readMinutes', 'recentPosts', 'prevPost', 'nextPost'));
+    }
+
+    public function thumbnail(Request $request, string $post, string $version)
+    {
+        $post = WebsitePost::published()->findOrFail($post);
+        abort_unless($post->image && hash_equals($post->thumbnailVersion(), $version), 404);
+
+        $path = Storage::disk('public')->path(ltrim($post->image, '/'));
+        abort_unless(is_file($path), 404);
+
+        $headers = ['Cache-Control' => 'public, max-age=86400'];
+        $thumbnail = null;
+
+        if (function_exists('imagewebp')) {
+            $thumbnail = Cache::store('file')->remember(
+                'journal-thumbnail:'.$post->id.':'.$version,
+                now()->addDays(7),
+                fn () => $this->makeThumbnail($path),
+            );
+        }
+
+        if ($thumbnail === null) {
+            return redirect()->to($post->coverImageUrl(), 302, ['Cache-Control' => 'no-store']);
+        }
+
+        $response = response($thumbnail, 200, $headers + ['Content-Type' => 'image/webp']);
+        $response->setEtag($version);
+        $response->isNotModified($request);
+
+        return $response;
+    }
+
+    private function makeThumbnail(string $path): ?string
+    {
+        $size = @getimagesize($path);
+        if (!$size || $size[0] * $size[1] > 24_000_000) {
+            return null;
+        }
+
+        $image = match ($size[2]) {
+            IMAGETYPE_JPEG => @imagecreatefromjpeg($path),
+            IMAGETYPE_PNG => @imagecreatefrompng($path),
+            IMAGETYPE_WEBP => @imagecreatefromwebp($path),
+            default => false,
+        };
+        if (!$image) {
+            return null;
+        }
+
+        $scale = min(1, 768 / max($size[0], $size[1]));
+        $thumbnail = imagescale($image, max(1, (int) round($size[0] * $scale)), max(1, (int) round($size[1] * $scale)));
+        if (!$thumbnail) {
+            return null;
+        }
+
+        imagepalettetotruecolor($thumbnail);
+        imagesavealpha($thumbnail, true);
+        ob_start();
+        $encoded = imagewebp($thumbnail, null, 77);
+        $bytes = ob_get_clean();
+
+        return $encoded && $bytes !== '' ? $bytes : null;
     }
 
     private function adjacentPost(WebsitePost $post, string $comparison, string $direction): ?WebsitePost

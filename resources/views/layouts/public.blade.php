@@ -10,50 +10,43 @@
 <meta name="robots" content="index, follow">
 <meta name="msvalidate.01" content="629DA6236EFBD3CFE9B3F874F77B5D4B" />
 
-<link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<!-- Google tag (gtag.js) 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DEGGH2DRR3"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag() { dataLayer.push(arguments); }
   gtag('js', new Date());
-  gtag('config', 'G-DEGGH2DRR3');
-</script>-->
-
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MSV6W3KVFF"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
   gtag('config', 'G-MSV6W3KVFF');
+  @if(request()->routeIs('home'))
+  gtag('config', 'AW-18108291916');
+  @endif
+  window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+
+  (() => {
+    function loadTags() {
+      clearTimeout(timer);
+      window.removeEventListener('pointerdown', loadTags);
+      window.removeEventListener('keydown', loadTags);
+
+      for (const path of ['gtag/js?id=G-MSV6W3KVFF', 'gtm.js?id=GTM-P769HDDG']) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/' + path;
+        document.head.append(script);
+      }
+    }
+
+    const timer = setTimeout(loadTags, 2500);
+    window.addEventListener('pointerdown', loadTags, {once: true, passive: true});
+    window.addEventListener('keydown', loadTags, {once: true});
+  })();
 </script>
-
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-P769HDDG');</script>
-<!-- End Google Tag Manager -->
-
-
-
-
-
 
 @yield('head')
 @if(isset($pageSchema)) <script type="application/ld+json"> {!! json_encode($pageSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!} </script> @endif
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="assets/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-<link rel="shortcut icon" href="assets/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-<link rel="manifest" href="assets/site.webmanifest" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
+@include('partials.chrome.favicon')
 <meta name="google-site-verification" content="NTbewVqKnoXRAyOncXeBZtJkTpbRBiqv84wcSpli99M" />
 <style>
 /* ============ TOKENS — OLIVE / KHAKI PALETTE ============ */
@@ -262,11 +255,10 @@ nav.main-nav a:hover::after{width:100%;}
   background:linear-gradient(160deg, #1c2013 0%, #313922 100%);
   overflow:hidden;
 }
-.hero::before{
-  content:"";position:absolute;inset:0;
-  background:url('/assets/img/thekoruville.jpg') center/cover;
-  opacity:.32;
+.hero-image{
+  position:absolute;inset:0;opacity:.32;pointer-events:none;
 }
+.hero-image img{display:block;width:100%;height:100%;object-fit:cover;}
 .hero::after{
   content:"";position:absolute;inset:0;
   background:radial-gradient(ellipse at 70% 30%,rgba(138,143,105,.14),transparent 60%);
@@ -1679,7 +1671,8 @@ footer ul li a:hover{color:var(--gold);}
 @endunless
 
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="{{ asset('assets/css/site-chrome.css') }}">
 <script src="{{ asset('assets/js/site-chrome.js') }}" defer></script>
 @stack('page-styles')
@@ -1719,7 +1712,7 @@ footer ul li a:hover{color:var(--gold);}
 <div class="modal-overlay" id="modal-offer">
   <div class="modal-box modal-box-split">
     <div class="modal-split-media">
-      <img src="{{ asset('assets/img/popup.webp') }}" alt="The Koru Ville — resort-themed residence at Kilawali">
+      <img loading="lazy" decoding="async" src="{{ asset('assets/img/popup.webp') }}" alt="The Koru Ville — resort-themed residence at Kilawali">
       <span class="modal-split-tag">The Koru Ville &middot; Kilawali</span>
     </div>
     <div class="modal-split-content">
