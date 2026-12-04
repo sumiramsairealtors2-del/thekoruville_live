@@ -15,7 +15,15 @@ class WebsitePost extends Post
 
     public function coverImageUrl(): ?string
     {
-        return $this->image ? asset('storage/app/public/' . ltrim($this->image, '/')) : null;
+        if (!$this->image) {
+            return null;
+        }
+
+        // The local server uses Laravel's public directory. The live site serves
+        // this upload directory directly from the project root.
+        $prefix = app()->isLocal() ? 'storage/' : 'storage/app/public/';
+
+        return asset($prefix.ltrim($this->image, '/'));
     }
 
     public function homepageImageUrl(): ?string

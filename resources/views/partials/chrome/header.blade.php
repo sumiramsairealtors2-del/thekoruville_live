@@ -1,4 +1,4 @@
-<header @class(['kv-header', 'kv-header--light' => request()->routeIs('posts.index') || request()->is('privacy-policy', 'terms-and-conditions')]) id="kvHeader">
+<header @class(['kv-header', 'kv-header--light' => request()->routeIs('posts.index', 'posts.show') || request()->is('privacy-policy', 'terms-and-conditions')]) id="kvHeader">
   <div class="kv-crown" aria-hidden="true">
     <svg class="kv-crown__shape" viewBox="185.19 27.72 522 70.74" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path d="M707.17,27.73H185.19v11.83h96.82c19.03,1.18,34.56,12.92,45.28,31.17,9.19,15.67,25.07,27.62,42.02,27.63l145.93.1c18.41.01,33.57-13.18,43.27-30.25,9.54-16.79,24.76-28.18,42.47-28.66h106.2v-11.83Z"/>
