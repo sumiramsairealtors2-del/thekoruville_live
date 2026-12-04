@@ -19,9 +19,11 @@ class WebsitePost extends Post
             return null;
         }
 
-        // The local server uses Laravel's public directory. The live site serves
-        // this upload directory directly from the project root.
-        $prefix = app()->isLocal() ? 'storage/' : 'storage/app/public/';
+        // Laravel's public directory exposes the storage symlink. A project-root
+        // deployment instead serves the existing public uploads directly.
+        $documentRoot = request()->server('DOCUMENT_ROOT');
+        $servesPublicDirectory = $documentRoot && realpath($documentRoot) === realpath(public_path());
+        $prefix = $servesPublicDirectory ? 'storage/' : 'storage/app/public/';
 
         return asset($prefix.ltrim($this->image, '/'));
     }
