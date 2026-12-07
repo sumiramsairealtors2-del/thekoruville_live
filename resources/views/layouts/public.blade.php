@@ -1675,9 +1675,29 @@ footer ul li a:hover{color:var(--gold);}
 <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="{{ asset('assets/css/site-chrome.css') }}">
 <script src="{{ asset('assets/js/site-chrome.js') }}" defer></script>
+@php
+    $holidayDate = now('Asia/Kolkata')->format('m-d');
+    $showHolidaySnow = $holidayDate >= '12-01' || $holidayDate === '01-01';
+    $showEnquirySanta = $showHolidaySnow
+        && request()->routeIs('home', 'posts.index', 'posts.show')
+        && config('christmas.enquiry_santa')
+        && is_file(base_path('assets/christmas/santa-enquiry-cartoon.webp'));
+@endphp
+@if ($showHolidaySnow)
+<link rel="stylesheet" href="{{ asset('assets/css/holiday-snow.css') }}">
+<script src="{{ asset('assets/js/holiday-snow.js') }}" defer></script>
+@endif
+@if ($showEnquirySanta)
+<link rel="stylesheet" href="{{ asset('assets/css/christmas-enquiry.css') }}">
+<script src="{{ asset('assets/js/christmas-enquiry.js') }}" defer></script>
+@endif
 @stack('page-styles')
 </head>
 <body>
+@if ($showHolidaySnow)
+    @include('partials.chrome.holiday-snow')
+    @include('partials.chrome.holiday-celebration', ['newYear' => in_array($holidayDate, ['12-31', '01-01'], true)])
+@endif
 
     <!-- HEADER -->
     

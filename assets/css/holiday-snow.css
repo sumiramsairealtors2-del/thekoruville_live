@@ -1,0 +1,82 @@
+.holiday-snow {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-snow:not([hidden]),
+  .holiday-celebration {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 490;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .holiday-snow:not([hidden]) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .holiday-twinkle,
+  .holiday-firework {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+  }
+
+  .holiday-twinkle {
+    width: 16px;
+    height: 16px;
+    background: radial-gradient(circle, #fff8e5 12%, #f0cc85 52%, transparent 74%);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    opacity: 0;
+    animation: holiday-twinkle 8s ease-in-out var(--delay) infinite;
+  }
+
+  .holiday-firework {
+    --radius: clamp(32px, 6vw, 78px);
+  }
+
+  .holiday-firework__spark {
+    position: absolute;
+    width: 3px;
+    height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(transparent, #fff3ce);
+    box-shadow: 0 0 6px rgb(245 194 102 / 70%);
+    opacity: 0;
+    animation: holiday-firework 12s ease-out var(--delay) infinite;
+  }
+
+  .holiday-firework__spark:nth-child(even) {
+    --radius: clamp(24px, 4vw, 56px);
+    height: 5px;
+    background: #e7bd76;
+  }
+
+  @keyframes holiday-twinkle {
+    0%, 42%, 77%, 100% {
+      opacity: 0;
+      transform: scale(0.35);
+    }
+    57% {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes holiday-firework {
+    0%, 6% {
+      opacity: 0;
+      transform: rotate(var(--angle)) translateY(0) scale(0.35);
+    }
+    10% {
+      opacity: 0.85;
+    }
+    24%, 100% {
+      opacity: 0;
+      transform: rotate(var(--angle)) translateY(calc(-1 * var(--radius))) scale(0.65);
+    }
+  }
+}

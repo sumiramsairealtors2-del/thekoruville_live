@@ -1,0 +1,116 @@
+.christmas-enquiry-santa {
+  --santa-width: 104px;
+  --santa-top: calc(50% - 138px);
+  --santa-left: calc(100% - 122px);
+  --santa-hide-x: calc(100% + 20px);
+  --santa-hide-y: 22px;
+  pointer-events: none;
+}
+
+.christmas-enquiry-santa:not([hidden]) { display: block; }
+
+.christmas-enquiry-santa img {
+  position: fixed;
+  top: var(--santa-top);
+  left: var(--santa-left);
+  display: block;
+  width: var(--santa-width);
+  height: auto;
+  max-width: none;
+}
+
+/* The rail's actual curve covers the beard and shoulder. */
+.christmas-enquiry-santa__body {
+  z-index: 449;
+}
+
+/* Reveal only the original curled fingers above the rail. */
+.christmas-enquiry-santa__grip {
+  z-index: 451;
+  clip-path: polygon(77% 41%, 79% 36%, 86% 33%, 93% 31%, 100% 32%, 100% 37%, 95% 40%, 91% 45%, 85% 47%, 79% 49%, 77% 46%);
+}
+
+.christmas-enquiry-santa__greeting {
+  position: fixed;
+  z-index: 452;
+  top: calc(var(--santa-top) + 6px);
+  right: calc(100% - var(--santa-left) + 7px);
+  max-width: 204px;
+  padding: 8px 12px;
+  border: 1px solid #d4bb62;
+  border-radius: 10px 10px 2px 10px;
+  background: #fff6e0;
+  color: #313922;
+  box-shadow: 0 3px 12px rgb(28 23 13 / 14%);
+  font: 600 .8rem / 1.35 var(--kv-chrome-font, sans-serif);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-enquiry-santa:not([hidden]) .christmas-enquiry-santa__body {
+    animation: christmas-santa-visit 5.8s ease-in-out both;
+  }
+
+  .christmas-enquiry-santa:not([hidden]) .christmas-enquiry-santa__grip {
+    animation: christmas-santa-grip 5.8s ease-in-out both;
+  }
+
+  .christmas-enquiry-santa:not([hidden]) .christmas-enquiry-santa__greeting {
+    animation: christmas-santa-message 5.8s ease-in-out both;
+  }
+
+  @keyframes christmas-santa-visit {
+    0%, 100% { transform: translate(var(--santa-hide-x), var(--santa-hide-y)); }
+    13%, 87% { transform: translate(0, 0); }
+  }
+
+  @keyframes christmas-santa-grip {
+    0%, 13%, 87%, 100% { opacity: 0; }
+    16%, 84% { opacity: 1; }
+  }
+
+  @keyframes christmas-santa-message {
+    0%, 10%, 96%, 100% { opacity: 0; }
+    17%, 86% { opacity: 1; }
+  }
+}
+
+@media (max-width: 1024px) {
+  .christmas-enquiry-santa {
+    --santa-width: 78px;
+    --santa-top: calc(50% - 126px);
+    --santa-left: calc(100% - 99px);
+  }
+}
+
+@media (max-width: 720px) {
+  .christmas-enquiry-santa {
+    --santa-width: 58px;
+    --santa-top: calc(100% - env(safe-area-inset-bottom) - var(--kv-mobile-tab-depth) - 26.5px);
+    --santa-left: calc(50% - var(--kv-mobile-tab-length) * .25 - 47px);
+    --santa-hide-x: 0px;
+    --santa-hide-y: 100px;
+  }
+
+  .christmas-enquiry-santa__greeting {
+    top: calc(var(--santa-top) - 38px);
+    right: auto;
+    left: max(12px, var(--santa-left));
+    max-width: calc(100vw - 24px);
+  }
+}
+
+@media (max-width: 720px) and (orientation: landscape) and (max-height: 500px) {
+  body:has(.kv-home-hero-frame) .christmas-enquiry-santa {
+    --santa-top: calc(50% - 82px);
+    --santa-left: calc(100% - 72px);
+    --santa-hide-x: calc(100% + 16px);
+    --santa-hide-y: 14px;
+  }
+
+  body:has(.kv-home-hero-frame) .christmas-enquiry-santa__greeting {
+    top: var(--santa-top);
+    right: calc(100% - var(--santa-left) + 7px);
+    left: auto;
+    max-width: 204px;
+  }
+}

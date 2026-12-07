@@ -1,7 +1,22 @@
 <header @class(['kv-header', 'kv-header--light' => request()->routeIs('posts.index', 'posts.show') || request()->is('privacy-policy', 'terms-and-conditions')]) id="kvHeader">
   <div class="kv-crown" aria-hidden="true">
     <svg class="kv-crown__shape" viewBox="185.19 27.72 522 70.74" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="kvNavbarGoldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#D4BC85" stop-opacity="0"/>
+          <stop offset="10%" stop-color="#D4BC85" stop-opacity=".10"/>
+          <stop offset="25%" stop-color="#D4BC85" stop-opacity=".35"/>
+          <stop offset="40%" stop-color="#C5A76A" stop-opacity=".80"/>
+          <stop offset="50%" stop-color="#B89A55"/>
+          <stop offset="60%" stop-color="#C5A76A" stop-opacity=".80"/>
+          <stop offset="75%" stop-color="#D4BC85" stop-opacity=".35"/>
+          <stop offset="90%" stop-color="#D4BC85" stop-opacity=".10"/>
+          <stop offset="100%" stop-color="#D4BC85" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
       <path d="M707.17,27.73H185.19v11.83h96.82c19.03,1.18,34.56,12.92,45.28,31.17,9.19,15.67,25.07,27.62,42.02,27.63l145.93.1c18.41.01,33.57-13.18,43.27-30.25,9.54-16.79,24.76-28.18,42.47-28.66h106.2v-11.83Z"/>
+      {{-- The exposed contour from the fill path, without its closing edges. --}}
+      <path class="kv-crown__contour" d="M185.19,39.56h96.82c19.03,1.18,34.56,12.92,45.28,31.17,9.19,15.67,25.07,27.62,42.02,27.63l145.93.1c18.41.01,33.57-13.18,43.27-30.25,9.54-16.79,24.76-28.18,42.47-28.66h106.2"/>
     </svg>
   </div>
 
@@ -22,9 +37,14 @@
 
   <div class="kv-header__logo">
     <a href="{{ url('/') }}">
-      <img src="{{ asset('assets/img/website_new.webp') }}"
-           srcset="{{ asset('assets/img/website-logo-240.webp') }} 240w, {{ asset('assets/img/website_new.webp') }} 394w"
-           sizes="160px" width="394" height="201" alt="The Koru Ville">
+      @if ($showHolidaySnow)
+        <img src="{{ asset('assets/img/Festive%20Koruville%20Christmas%20Emblem.webp') }}"
+             width="1751" height="898" alt="The Koru Ville">
+      @else
+        <img src="{{ asset('assets/img/website_new.webp') }}"
+             srcset="{{ asset('assets/img/website-logo-240.webp') }} 240w, {{ asset('assets/img/website_new.webp') }} 394w"
+             sizes="160px" width="394" height="201" alt="The Koru Ville">
+      @endif
     </a>
   </div>
 
