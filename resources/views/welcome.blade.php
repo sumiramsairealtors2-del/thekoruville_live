@@ -59,10 +59,31 @@
       'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq[1]],
     ], $homeFaqs),
   ];
+
+  $localSchemaPath = public_path('local.txt');
+  $localSchema = null;
+  if (is_readable($localSchemaPath)) {
+    $schemaText = trim(file_get_contents($localSchemaPath) ?: '');
+    if (preg_match('~^<script\s+type="application/ld\+json">\s*(.*?)\s*</script>$~s', $schemaText, $matches)) {
+      $localSchema = json_decode($matches[1], true);
+    }
+  }
+
+  if (($localSchema['@type'] ?? null) === 'FAQPage') {
+    $questions = array_column($homeFaqSchema['mainEntity'], null, 'name');
+    foreach (array_column($localSchema['mainEntity'] ?? [], null, 'name') as $name => $question) {
+      if (isset($questions[$name])) $questions[$name] = $question;
+    }
+    $homeFaqSchema['mainEntity'] = array_values($questions);
+    $localSchema = null;
+  }
 @endphp
 
 @section('head')
 <script type="application/ld+json">@json($homeFaqSchema)</script>
+@if (isset($localSchema['@context'], $localSchema['@type']))
+<script type="application/ld+json">@json($localSchema)</script>
+@endif
 <link rel="preload" as="image" href="{{ asset('assets/img/'.$heroImages[0]['mobile']) }}" media="(max-width: 720px)" fetchpriority="high">
 <link rel="preload" as="image" href="{{ asset('assets/img/'.$heroImages[0]['image']) }}" media="(width > 720px)" fetchpriority="high">
 <link rel="stylesheet" href="{{ asset('assets/css/home-hero.css') }}">
