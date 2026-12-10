@@ -60,30 +60,41 @@
     ], $homeFaqs),
   ];
 
-  $localSchemaPath = public_path('local.txt');
-  $localSchema = null;
-  if (is_readable($localSchemaPath)) {
-    $schemaText = trim(file_get_contents($localSchemaPath) ?: '');
-    if (preg_match('~^<script\s+type="application/ld\+json">\s*(.*?)\s*</script>$~s', $schemaText, $matches)) {
-      $localSchema = json_decode($matches[1], true);
-    }
-  }
-
-  if (($localSchema['@type'] ?? null) === 'FAQPage') {
-    $questions = array_column($homeFaqSchema['mainEntity'], null, 'name');
-    foreach (array_column($localSchema['mainEntity'] ?? [], null, 'name') as $name => $question) {
-      if (isset($questions[$name])) $questions[$name] = $question;
-    }
-    $homeFaqSchema['mainEntity'] = array_values($questions);
-    $localSchema = null;
-  }
+  $businessSchema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'RealEstateAgent',
+    'name' => 'The Koru Ville',
+    'image' => 'https://thekoruville.com/assets/img/koru-logo-300.webp',
+    '@id' => '',
+    'url' => 'https://thekoruville.com/',
+    'telephone' => '83770 00300',
+    'priceRange' => '34990',
+    'address' => [
+      '@type' => 'PostalAddress',
+      'streetAddress' => 'The Koru Ville near jim corbett, Kilawali',
+      'addressLocality' => 'Kashipur, Uttarakhand',
+      'postalCode' => '244712',
+      'addressCountry' => 'IN',
+    ],
+    'geo' => [
+      '@type' => 'GeoCoordinates',
+      'latitude' => 29.31397340513213,
+      'longitude' => 78.95543068040571,
+    ],
+    'sameAs' => [
+      'https://www.facebook.com/TheKoruVille',
+      'https://x.com/TheKoruVille',
+      'https://www.instagram.com/thekoruville/',
+      'https://www.youtube.com/@TheKoruVilleOfficial',
+      'https://in.pinterest.com/thekoruville/',
+      'https://thekoruville.com/',
+    ],
+  ];
 @endphp
 
 @section('head')
 <script type="application/ld+json">@json($homeFaqSchema)</script>
-@if (isset($localSchema['@context'], $localSchema['@type']))
-<script type="application/ld+json">@json($localSchema)</script>
-@endif
+<script type="application/ld+json">@json($businessSchema)</script>
 <link rel="preload" as="image" href="{{ asset('assets/img/'.$heroImages[0]['mobile']) }}" media="(max-width: 720px)" fetchpriority="high">
 <link rel="preload" as="image" href="{{ asset('assets/img/'.$heroImages[0]['image']) }}" media="(width > 720px)" fetchpriority="high">
 <link rel="stylesheet" href="{{ asset('assets/css/home-hero.css') }}">
