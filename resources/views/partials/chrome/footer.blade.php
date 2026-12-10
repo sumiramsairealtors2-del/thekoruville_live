@@ -4,7 +4,8 @@
     <div class="kv-footer__grid">
 
       <div class="kv-footer__brand">
-        <img src="{{ asset('assets/img/koru-logo-300.webp') }}" alt="The Koru Ville" width="300" height="162" loading="lazy" decoding="async">
+        <img src="{{ asset('assets/img/Festive%20Koruville%20Christmas%20Emblem.webp') }}"
+             alt="The Koru Ville" width="1751" height="898" loading="lazy" decoding="async">
         <p><a href="{{ url('/') }}">The Koru Ville</a> is the sole official website for The Koru Ville, developed by Sumiram Sai Realtors Group. Any third-party website, landing page, or listing is not authorized and does not represent The Koru Ville.</p>
 
         <div class="kv-social">
@@ -55,35 +56,8 @@
         </ul>
       </div>
 
-      @php($reraProjectUrl = 'https://uttarakhandrera.uk.gov.in/viewProjectDetailPage?nzXq%2B3U4JpgDH2Hfj%2FEtsg%3D%3D')
       <section class="kv-footer__rera" id="rera-details" aria-label="RERA details">
-        <div class="kv-footer__rera-info">
-          <p>
-            <strong>RERA No.:</strong>
-            <a class="kv-footer__rera-no" href="{{ $reraProjectUrl }}" target="_blank" rel="noopener noreferrer">
-              UKREP10260000768
-            </a>
-          </p>
-          <a class="kv-footer__rera-portal" href="{{ $reraProjectUrl }}" target="_blank" rel="noopener noreferrer">
-            uttarakhandrera.uk.gov.in
-          </a>
-          <h4>Collection Account Details</h4>
-          <p><strong>Name:</strong> Parvatiputra Industries Pvt. Ltd.<br>Project Collection Account</p>
-        </div>
-
-        <a class="kv-footer__rera-qr" href="{{ $reraProjectUrl }}" target="_blank" rel="noopener noreferrer">
-          <img src="{{ asset('assets/img/rera-qr.png') }}"
-               alt=""
-               width="96" height="96" loading="lazy">
-          <span class="kv-visually-hidden">Open the Uttarakhand RERA project record</span>
-        </a>
-
-        <dl class="kv-footer__rera-account">
-          <div><dt>Project Collection Account No.:</dt> <dd>242602003112022</dd></div>
-          <div><dt>Bank Name:</dt> <dd>Indian Overseas Bank</dd></div>
-          <div><dt>IFSC Code:</dt> <dd>IOBA0002426</dd></div>
-          <div><dt>Branch:</dt> <dd>Jaipur Branch</dd></div>
-        </dl>
+        @include('partials.chrome.rera-details')
       </section>
 
     </div>

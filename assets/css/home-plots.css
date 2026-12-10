@@ -1,0 +1,289 @@
+.kv-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(14px,2vw,26px);
+  align-items: center;
+}
+
+.kv-plot {
+  position: relative;
+  background: var(--kv-olive);
+  border-radius: 24px;
+  padding: 6px;
+  color: var(--kv-cream);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(35,43,27,.14);
+}
+
+.kv-plot--featured {
+  box-shadow: inset 0 0 0 1px rgba(235,228,204,.28),0 18px 40px rgba(35,43,27,.18);
+}
+
+.kv-plot__media {
+  position: relative;
+  border-radius: 19px;
+  overflow: hidden;
+  aspect-ratio: 4/4.1;
+}
+
+.kv-plot--featured .kv-plot__media {
+  aspect-ratio: 4/4.5;
+}
+
+.kv-plot__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kv-plot__badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 2;
+  background: var(--kv-olive);
+  color: var(--kv-cream);
+  border: 1px solid rgba(235,228,204,.45);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.kv-plot__body {
+  position: relative;
+  display: flow-root;
+  padding: 0 clamp(10px,1.6vw,22px) 12px;
+  text-align: center;
+}
+
+.kv-plot__crown {
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  width: 100%;
+  height: clamp(38px,3.4vw,48px);
+  display: block;
+  fill: var(--kv-olive);
+  pointer-events: none;
+}
+
+.kv-plot__emblem {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  margin: -34px auto 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--kv-olive);
+  z-index: 2;
+}
+
+.kv-plot__emblem svg {
+  width: 36px;
+  height: 36px;
+}
+
+.kv-plot__emblem [fill] {
+  fill: currentColor;
+}
+
+.kv-plot__emblem [stroke] {
+  stroke: currentColor;
+}
+
+.kv-plot__body h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  letter-spacing: .015em;
+  color: var(--kv-cream);
+  margin: 0 0 5px;
+}
+
+.kv-plot__body p {
+  font-size: clamp(13px,1.2vw,15px);
+  color: rgba(235,228,204,.82);
+  margin: 0 0 16px;
+}
+
+.kv-plot__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 12px 0;
+  margin-bottom: 8px;
+  border-block: 1px solid rgba(235,228,204,.22);
+}
+
+.kv-plot__meta span {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+  padding-inline: 4px;
+  font-size: clamp(11px,1vw,13px);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.kv-plot__meta span + span {
+  border-inline-start: 1px solid rgba(235,228,204,.22);
+}
+
+.kv-plot__meta svg {
+  box-sizing: content-box;
+  width: 17px;
+  height: 17px;
+  padding: 2px;
+  color: var(--kv-cream);
+}
+
+.kv-plot__enquire {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  min-height: 44px;
+  gap: 8px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--kv-cream);
+  cursor: pointer;
+  font-size: 13px;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+.kv-plot__enquire i {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(235,228,204,.42);
+  background: transparent;
+  color: inherit;
+}
+
+.kv-plot__enquire:is(:hover,:focus-visible) i {
+  background: var(--kv-cream);
+  color: var(--kv-olive);
+}
+
+.kv-plot__enquire:focus-visible {
+  outline: 2px solid var(--kv-cream);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.kv-plots {
+  padding: 56px 0 0px;
+  overflow: hidden;
+  scroll-margin-top: 80px;
+  background: var(--kv-cream);
+  color: #232b1b;
+  font: 400 16px/1.65 'Poppins', sans-serif;
+}
+
+.kv-plots__shell {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 30px;
+}
+
+.kv-plots__heading {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.kv-plots__heading span {
+  display: block;
+  margin-bottom: 18px;
+  color: #6f7358;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+.kv-plots__heading h2 {
+  max-width: 34ch;
+  margin: 0 auto;
+  font-size: clamp(22px, 2.5vw, 33px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  /* text-transform: uppercase;
+  text-wrap: balance; */
+}
+
+.kv-plot__body h3 {
+  font-size: clamp(19px, 1.85vw, 25px);
+  line-height: 1.2;
+}
+
+.kv-plot__media img { display: block; }
+
+.kv-plot__enquire { font-family: inherit; }
+
+.kv-plot__enquire i {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.kv-plots__details-link {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.kv-plots__details-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+#villa-details { scroll-margin-top: 80px; }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .kv-plot { transition: translate .35s var(--kv-ease), box-shadow .35s var(--kv-ease); }
+  .kv-plot__media img { transition: scale .65s var(--kv-ease); }
+  .kv-plot:hover { translate: 0 -4px; box-shadow: 0 24px 60px rgb(20 26 16 / 22%); }
+  .kv-plot:hover img { scale: 1.055; }
+}
+
+@media (max-width: 1024px) {
+  .kv-cards { gap: 12px; }
+}
+
+@media (max-width: 720px) {
+  .kv-plots { padding-block: 32px 36px; }
+  .kv-plots__heading { margin-bottom: 18px; }
+
+  .kv-cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(90%, 340px);
+    align-items: start;
+    margin-inline: -30px;
+    padding: 4px 30px 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 30px;
+    scrollbar-width: none;
+  }
+
+  .kv-cards:focus-visible { outline-offset: -2px; }
+  .kv-plot { scroll-snap-align: center; }
+  .kv-plot__media { aspect-ratio: 4 / 3.7; }
+}

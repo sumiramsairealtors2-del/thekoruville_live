@@ -21,6 +21,12 @@
   color: #2e3626;
   font-family: var(--kv-chrome-font);
 }
+.kv-topbar--footer {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+}
+
 .kv-topbar__track {
   display: flex;
   align-items: center;
@@ -66,7 +72,7 @@
   --kv-nav-font-size: clamp(.75rem, calc(.53rem + .31vw), .95rem);
   --kv-nav-control-size: clamp(.75rem, calc(.7rem + .18vw), .875rem);
   --kv-crown-width: min(85vw, calc(25vw + 310px), 670px);
-  --kv-crown-logo-height: calc(var(--kv-crown-width) * 80 / 670);
+  --kv-crown-logo-height: calc(var(--kv-crown-width) * 84 / 670);
   --kv-crown-height: calc(var(--kv-crown-width) * 70.74 / 522);
   /* Align the SVG's shoulders with the bottom edge of the top strip. */
   --kv-crown-top: calc(var(--kv-hero-frame-top) - var(--kv-crown-height) * 11.84 / 70.74);
@@ -193,13 +199,13 @@
 }
 
 @media (1024px < width <= 1600px) {
-  .kv-header:not(.kv-header--compact) { --kv-crown-logo-height: calc(var(--kv-crown-width) * 72 / 670); }
+  .kv-header:not(.kv-header--compact) { --kv-crown-logo-height: calc(var(--kv-crown-width) * 76 / 670); }
 }
 
 .kv-header--compact .kv-header__logo { top: 50%; }
 .kv-header--compact .kv-crown,
 .kv-header--compact .kv-nav .kv-phone-pill svg { display: none; }
-.kv-header--compact .kv-header__logo img { height: 38px; filter: none; }
+.kv-header--compact .kv-header__logo img { height: 40px; filter: none; }
 
 .kv-nav {
   position: relative;
@@ -441,7 +447,7 @@ body:has(.kv-drawer[open]) { overflow: hidden; }
   font-size: .75rem;
   letter-spacing: .04em;
 }
-.kv-footer__rera {
+:where(.kv-footer__rera, .kv-hero__rera) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
@@ -452,7 +458,7 @@ body:has(.kv-drawer[open]) { overflow: hidden; }
   font-size: .8125rem;
   line-height: 1.5;
 }
-.kv-footer__rera h4 { margin: 5px 0 0; font-size: inherit; font-weight: 700; letter-spacing: 0; }
+:is(.kv-footer__rera, .kv-hero__rera) h4 { margin: 5px 0 0; font-size: inherit; font-weight: 700; letter-spacing: 0; }
 .kv-footer__rera-info p { max-width: none; margin: 0; font-size: inherit; font-weight: 400; }
 .kv-footer__rera-no { color: var(--kv-gold-soft); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .kv-footer__rera-portal { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }

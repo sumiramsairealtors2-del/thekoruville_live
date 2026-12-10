@@ -1,0 +1,22 @@
+.kv-gallery{
+  scroll-margin-top:80px;
+  background:var(--kv-cream);color:#232b1b;
+}
+.kv-gallery__media{
+  position:relative;aspect-ratio:18 / 9;
+  overflow:hidden;
+}
+.kv-gallery__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kv-gallery__error{
+  position:absolute;z-index:3;left:50%;bottom:44px;transform:translateX(-50%);
+  width:max-content;max-width:90%;margin:0;padding:6px 14px;border-radius:8px;
+  background:var(--kv-olive);color:var(--kv-cream);font-size:13px;text-align:center;
+}

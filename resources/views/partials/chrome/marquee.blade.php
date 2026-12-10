@@ -1,8 +1,10 @@
 {{-- Announcement marquee --}}
-<div class="kv-topbar" id="topMarquee" role="region" aria-label="Announcements" tabindex="0">
+<div @class(['kv-topbar', 'kv-topbar--footer' => $beforeFooter ?? false])
+     id="{{ ($beforeFooter ?? false) ? 'footerMarquee' : 'topMarquee' }}"
+     role="region" aria-label="{{ ($beforeFooter ?? false) ? 'Project highlights' : 'Announcements' }}" tabindex="0">
   <div class="kv-topbar__track">
     @php
-      $kvTicker = [
+      $kvTicker = $items ?? [
         '🌿 BOOKINGS OPEN',
         '🏠 The Koru Ville – Resort-Themed Residential Township',
         '📍 Kilawali, Uttarakhand',

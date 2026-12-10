@@ -17,6 +17,30 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+Route::get('/{file}', function (string $file) {
+    $path = public_path($file);
+    abort_unless(is_file($path), 404);
+
+    return response()->file($path, [
+        'Content-Type' => 'text/plain; charset=UTF-8',
+        'X-Content-Type-Options' => 'nosniff',
+    ]);
+})->whereIn('file', ['faq.txt', 'local.txt']);
+
+Route::get('/media/gallery-film', function () {
+    $film = public_path('assets/video/The-Koru-Ville-Teaser.webm');
+    abort_unless(is_file($film), 404);
+
+    $response = response()->file($film, [
+        'Content-Type' => 'video/webm',
+        'Cache-Control' => 'public, max-age=604800',
+        'X-Content-Type-Options' => 'nosniff',
+    ]);
+    $response->setAutoEtag();
+
+    return $response;
+})->name('media.gallery');
+
 
 /*
 |--------------------------------------------------------------------------
