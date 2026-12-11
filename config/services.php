@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'koru_crm' => [
+        'document_lead_url' => env('KORU_CRM_DOCUMENT_LEAD_URL', 'https://sumiramsairealtors.in/public/c/the-koruville-0b3hk/submit'),
+    ],
+
 ];

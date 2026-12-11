@@ -70,11 +70,11 @@ function submitGenericForm(e, key){
         : 'Requested exclusive offer via popup form.'
   );
   if (key === 'brochure') {
-    submitDocument(key, 'brochure', formData, CRM_ENDPOINT);
+    submitDocument(key, 'brochure', formData);
     return;
   }
   if (key === 'unlock') {
-    submitDocument(key, _lpTarget, formData, CRM_ENDPOINT);
+    submitDocument(key, _lpTarget, formData);
     return;
   }
   runProgressAndSubmit(key, formData);

@@ -47,6 +47,7 @@
     </div>
     <div class="modal-body">
       <form id="form-unlock" class="lp-form" onsubmit="submitGenericForm(event,'unlock')" novalidate>
+        @csrf
         <div class="field"><label>Full Name</label><input type="text" id="lpFirst"><span class="err-msg" id="lpFirstErr">Please enter your Full name</span></div>
         <div class="field"><label>Email</label><input type="email" id="lpEmail"><span class="err-msg" id="lpEmailErr">Please enter a valid email</span></div>
         <div class="field"><label>Phone</label><input type="tel" id="lpPhone"><span class="err-msg" id="lpPhoneErr">Please enter a valid phone number</span></div>
@@ -80,6 +81,7 @@
     </div>
     <div class="modal-body">
       <form id="form-brochure" class="lp-form" onsubmit="submitGenericForm(event,'brochure')" novalidate>
+        @csrf
         <div class="field"><label for="brFirst">Full Name</label><input type="text" id="brFirst" aria-describedby="brFirstErr"><span class="err-msg" id="brFirstErr">Please enter your full name</span></div>
         <div class="field"><label for="brEmail">Email</label><input type="email" id="brEmail" aria-describedby="brEmailErr"><span class="err-msg" id="brEmailErr">Please enter a valid email</span></div>
         <div class="field"><label for="brPhone">Phone</label><input type="tel" id="brPhone" aria-describedby="brPhoneErr"><span class="err-msg" id="brPhoneErr">Please enter a valid phone number</span></div>

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\DocumentLeadController;
 use App\Http\Controllers\Admin\AdminPostController;
 use App\Models\WebsitePost;
 
@@ -16,6 +17,10 @@ use App\Models\WebsitePost;
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
+
+Route::post('/document-enquiries', DocumentLeadController::class)
+    ->middleware('throttle:10,1')
+    ->name('document-enquiries.store');
 
 Route::get('/media/gallery-film', function () {
     $film = public_path('assets/video/The-Koru-Ville-Teaser.webm');

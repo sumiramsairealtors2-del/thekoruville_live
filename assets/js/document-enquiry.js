@@ -1,6 +1,6 @@
 const pendingDocumentForms = new WeakSet();
 
-async function submitDocument(key, type, formData, endpoint) {
+async function submitDocument(key, type, formData) {
   const form = document.getElementById('form-' + key);
   if (pendingDocumentForms.has(form)) return;
 
@@ -11,6 +11,8 @@ async function submitDocument(key, type, formData, endpoint) {
   const link = success.querySelector('[data-document-link]');
   const url = kvDocumentUrls[type];
 
+  formData.set('document', type);
+  formData.set('_token', form.elements.namedItem('_token').value);
   pendingDocumentForms.add(form);
   form.querySelector('.document-submit-error')?.remove();
   form.style.display = 'none';
@@ -18,13 +20,18 @@ async function submitDocument(key, type, formData, endpoint) {
   progress.style.display = 'block';
 
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch(kvDocumentEndpoint, {
       method: 'POST',
       body: formData,
       headers: { Accept: 'application/json' },
     });
 
-    if (!response.ok) throw new Error('Lead submission failed');
+    const result = await response.json();
+    if (!response.ok || result.status !== 'success') {
+      form.style.display = 'block';
+      showDocumentError(form, result.message || 'We couldn’t send your request. Please try again.');
+      return;
+    }
 
     if (key === 'unlock') {
       document.getElementById('unlockSuccessTitle').textContent =
@@ -36,13 +43,17 @@ async function submitDocument(key, type, formData, endpoint) {
     if (modal.classList.contains('show')) window.location.assign(url);
   } catch {
     form.style.display = 'block';
-    const error = document.createElement('p');
-    error.className = 'document-submit-error';
-    error.setAttribute('role', 'alert');
-    error.textContent = 'We couldn’t send your request. Please try again.';
-    form.prepend(error);
+    showDocumentError(form, 'We couldn’t send your request. Please try again.');
   } finally {
     progress.style.display = 'none';
     pendingDocumentForms.delete(form);
   }
+}
+
+function showDocumentError(form, message) {
+  const error = document.createElement('p');
+  error.className = 'document-submit-error';
+  error.setAttribute('role', 'alert');
+  error.textContent = message;
+  form.prepend(error);
 }

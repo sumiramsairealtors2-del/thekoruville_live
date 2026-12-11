@@ -48,9 +48,9 @@
         'layout' => asset('assets/The_Koru_Ville_plan.pdf'),
     ];
 @endphp
-<script>const kvDocumentUrls = @json($documentUrls);</script>
-<script src="{{ asset('assets/js/document-enquiry.js') }}" defer></script>
-<script src="{{ asset('assets/js/public-dialogs.js') }}" defer></script>
+<script>const kvDocumentUrls = @json($documentUrls); const kvDocumentEndpoint = @json(parse_url(route('document-enquiries.store'), PHP_URL_PATH));</script>
+<script src="{{ asset('assets/js/document-enquiry.js') }}?v={{ filemtime(public_path('assets/js/document-enquiry.js')) }}" defer></script>
+<script src="{{ asset('assets/js/public-dialogs.js') }}?v={{ filemtime(public_path('assets/js/public-dialogs.js')) }}" defer></script>
 @if(isset($pageSchema)) <script type="application/ld+json"> {!! json_encode($pageSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!} </script> @endif
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
