@@ -33,14 +33,16 @@ async function submitDocument(key, type, formData) {
       return;
     }
 
+    const heading = success.querySelector('h3');
     if (key === 'unlock') {
-      document.getElementById('unlockSuccessTitle').textContent =
-        type === 'price' ? 'Price List Unlocked' : 'Layout Plan Unlocked';
+      const title = type === 'price' ? 'Price List' : 'Layout Plan';
+      heading.textContent = title + ' Ready';
+      link.textContent = 'View ' + title;
     }
 
     link.href = url;
     success.style.display = 'block';
-    if (modal.classList.contains('show')) window.location.assign(url);
+    if (modal.classList.contains('show')) heading.focus({ preventScroll: true });
   } catch {
     form.style.display = 'block';
     showDocumentError(form, 'We couldn’t send your request. Please try again.');

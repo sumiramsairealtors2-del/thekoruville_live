@@ -138,7 +138,7 @@ function animateProgress(key, formData, onDone){
       progress += (90 - progress) * 0.045;
       if(bar) bar.style.width = progress + '%';
       if(pct) pct.textContent = Math.floor(progress) + '%';
-      updateStatus(Math.floor(progress));
+      if (bar || pct) updateStatus(Math.floor(progress));
     }
   }, 60);
   fetch(CRM_ENDPOINT, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })

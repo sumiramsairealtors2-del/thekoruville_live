@@ -53,6 +53,7 @@
         <ul>
           <li><a href="{{ url('/privacy-policy') }}">Privacy Policy</a></li>
           <li><a href="{{ url('/terms-and-conditions') }}">Terms &amp; Conditions</a></li>
+          <li><a href="{{ route('disclaimer') }}">Disclaimer</a></li>
         </ul>
       </div>
 

@@ -51,6 +51,8 @@ Route::get('/terms-and-conditions', function () {
     return view('tc');
 });
 
+Route::view('/disclaimer', 'disclaimer')->name('disclaimer');
+
 
 /*
 |--------------------------------------------------------------------------

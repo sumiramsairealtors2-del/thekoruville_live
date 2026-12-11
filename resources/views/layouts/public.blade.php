@@ -1644,7 +1644,7 @@ footer ul li a:hover{color:var(--gold);}
 </style>
 
 
-@unless(request()->routeIs('posts.show') || request()->is('privacy-policy', 'terms-and-conditions'))
+@unless(request()->routeIs('posts.show') || request()->is('privacy-policy', 'terms-and-conditions', 'disclaimer'))
 <!-- Open Graph -->
 <meta property="og:title" content="The Koru Ville Kilawali | Resort-Themed Plots Near Jim Corbett" />
 <meta property="og:description" content="The Koru Ville brings resort-themed residential plots to Kilawali, Uttarakhand — just 15 min from Phato Gate, Jim Corbett. Explore The Koru Ville plots today." />
@@ -1667,7 +1667,7 @@ footer ul li a:hover{color:var(--gold);}
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="{{ asset('assets/css/site-chrome.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/public-dialogs.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/public-dialogs.css') }}?v={{ filemtime(public_path('assets/css/public-dialogs.css')) }}">
 <script src="{{ asset('assets/js/site-chrome.js') }}" defer></script>
 @php
     $holidayDate = now('Asia/Kolkata')->format('m-d');
@@ -1720,7 +1720,7 @@ footer ul li a:hover{color:var(--gold);}
 
 @include('partials.chrome.dialogs')
 
-@if(!request()->is('/', 'privacy-policy', 'terms-and-conditions'))
+@if(!request()->is('/', 'privacy-policy', 'terms-and-conditions', 'disclaimer'))
 <script>
 /* ---------- section vine SVGs: draw in + fill fade as each section scrolls through view ---------- */
 (function(){

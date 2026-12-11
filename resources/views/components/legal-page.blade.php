@@ -1,4 +1,4 @@
-@props(['title', 'date', 'datetime', 'publisher', 'sections', 'relatedUrl', 'relatedTitle'])
+@props(['title', 'date' => null, 'datetime' => null, 'publisher', 'sections', 'relatedUrl', 'relatedTitle'])
 
 <div class="kv-legal-frame">
   <div class="kv-legal">
@@ -7,7 +7,9 @@
         <h1 id="legal-title">{{ $title }}</h1>
         <p class="kv-legal__meta">
           <span>{{ $publisher }}</span>
-          <span>Last updated <time datetime="{{ $datetime }}">{{ $date }}</time></span>
+          @if ($date && $datetime)
+            <span>Last updated <time datetime="{{ $datetime }}">{{ $date }}</time></span>
+          @endif
         </p>
       </div>
     </section>
