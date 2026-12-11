@@ -1,10 +1,10 @@
-.modal-overlay.kv-home-dialog {
+.modal-overlay.kv-public-dialog {
   padding: clamp(12px, 3vw, 24px);
   background: rgb(20 26 16 / 72%);
   font-family: 'Poppins', sans-serif;
 }
 
-.kv-home-dialog .modal-box {
+.kv-public-dialog .modal-box {
   --dialog-padding: clamp(20px, 3.5vw, 40px);
   max-width: 480px;
   max-height: min(92vh, calc(100dvh - 2 * clamp(12px, 3vw, 24px)));
@@ -15,18 +15,18 @@
   overscroll-behavior: contain;
 }
 
-.kv-home-dialog .modal-box.modal-box-split {
+.kv-public-dialog .modal-box.modal-box-split {
   max-width: 880px;
   grid-template-columns: minmax(0, .78fr) minmax(0, 1fr);
   background: #f2ecda;
 }
 
-.kv-home-dialog .modal-split-media {
+.kv-public-dialog .modal-split-media {
   min-height: 0;
   background: var(--kv-olive);
 }
 
-.kv-home-dialog .modal-split-media img {
+.kv-public-dialog .modal-split-media img {
   position: absolute;
   inset: 0;
   height: 100%;
@@ -34,12 +34,12 @@
   object-fit: cover;
 }
 
-.kv-home-dialog .modal-split-media .modal-split-tag {
+.kv-public-dialog .modal-split-media .modal-split-tag {
   background: rgb(49 57 34 / 85%);
   color: var(--kv-cream);
 }
 
-.kv-home-dialog .modal-close {
+.kv-public-dialog .modal-close {
   position: absolute;
   inset: 10px 10px auto auto;
   display: grid;
@@ -55,49 +55,49 @@
   opacity: 1;
 }
 
-.kv-home-dialog .modal-box-split .modal-close {
+.kv-public-dialog .modal-box-split .modal-close {
   background: var(--kv-olive);
   color: var(--kv-cream);
 }
 
-.kv-home-dialog .modal-close:hover,
-.kv-home-dialog .modal-submit:hover {
+.kv-public-dialog .modal-close:hover,
+.kv-public-dialog .modal-submit:hover {
   background: var(--kv-gold-soft);
   color: #232b1b;
 }
 
-.kv-home-dialog .modal-head {
+.kv-public-dialog .modal-head {
   padding: var(--dialog-padding) max(var(--dialog-padding), 54px) 10px var(--dialog-padding);
   background: transparent;
   color: inherit;
 }
 
-.kv-home-dialog .modal-head .eyebrow {
+.kv-public-dialog .modal-head .eyebrow {
   color: #535941;
   font: 500 11px/1.4 'Poppins', sans-serif;
   letter-spacing: .2em;
 }
 
-.kv-home-dialog .modal-head h3 {
+.kv-public-dialog .modal-head h3 {
   margin: 8px 0 0;
   color: inherit;
   font: 600 clamp(22px, 3vw, 29px)/1.12 'Poppins', sans-serif;
   text-wrap: balance;
 }
 
-.kv-home-dialog .modal-box-split .modal-head h3 {
+.kv-public-dialog .modal-box-split .modal-head h3 {
   font-size: clamp(24px, 3vw, 36px);
   font-weight: 500;
   letter-spacing: -.025em;
 }
 
-.kv-home-dialog .modal-body {
+.kv-public-dialog .modal-body {
   padding: 10px var(--dialog-padding) var(--dialog-padding);
 }
 
-.kv-home-dialog .field { margin-bottom: 12px; }
+.kv-public-dialog .field { margin-bottom: 12px; }
 
-.kv-home-dialog .field label {
+.kv-public-dialog .field label {
   margin-bottom: 5px;
   color: #4c5442;
   font-size: 13px;
@@ -105,7 +105,7 @@
   text-transform: none;
 }
 
-.kv-home-dialog .field input {
+.kv-public-dialog .field input {
   min-height: 44px;
   padding: 9px 12px;
   border-radius: 9px;
@@ -113,7 +113,7 @@
   font-size: 16px;
 }
 
-.kv-home-dialog .modal-submit {
+.kv-public-dialog .modal-submit {
   min-height: 44px;
   padding: 10px 18px;
   border-radius: 999px;
@@ -122,26 +122,26 @@
   font: 600 11.5px/1.45 'Poppins', sans-serif;
 }
 
-.kv-home-dialog .modal-disclaimer { color: #555b44; }
+.kv-public-dialog .modal-disclaimer { color: #555b44; }
 
-.kv-home-dialog button:focus-visible,
-.kv-home-dialog .field input:focus-visible {
+.kv-public-dialog button:focus-visible,
+.kv-public-dialog .field input:focus-visible {
   outline: 2px solid var(--kv-olive);
   outline-offset: 2px;
 }
 
-.kv-home-dialog .modal-box-split .modal-close:focus-visible { outline-color: #9a7d27; }
+.kv-public-dialog .modal-box-split .modal-close:focus-visible { outline-color: #9a7d27; }
 
 @media (max-width: 720px) {
-  .kv-home-dialog .modal-box.modal-box-split {
+  .kv-public-dialog .modal-box.modal-box-split {
     max-width: 480px;
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .kv-home-dialog .modal-split-media { height: clamp(90px, 20dvh, 165px); }
-  .kv-home-dialog .modal-box-split .modal-head { padding-inline-end: var(--dialog-padding); }
+  .kv-public-dialog .modal-split-media { height: clamp(90px, 20dvh, 165px); }
+  .kv-public-dialog .modal-box-split .modal-head { padding-inline-end: var(--dialog-padding); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kv-home-dialog .modal-box { animation: none; }
+  .kv-public-dialog .modal-box { animation: none; }
 }

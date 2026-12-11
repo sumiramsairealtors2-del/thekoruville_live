@@ -29,3 +29,11 @@ Thumbs.db
 
 # Server-generated files
 /.ftpquota
+
+# PDFs uploaded directly to the web server
+/assets/The_Koru_Ville_Brochure.pdf
+/assets/the_koru_ville_price_list.pdf
+/assets/The_Koru_Ville_plan.pdf
+/public/assets/The_Koru_Ville_Brochure.pdf
+/public/assets/the_koru_ville_price_list.pdf
+/public/assets/The_Koru_Ville_plan.pdf
